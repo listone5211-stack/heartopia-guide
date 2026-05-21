@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heartopia 心托邦 攻略战</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #7c5cbf;
+            --primary-light: #a78bdb;
+            --accent: #f0a1c2;
+            --accent-dark: #e07a9e;
+            --bg: #faf5ff;
+            --card-bg: #ffffff;
+            --text: #2d1b4e;
+            --text-secondary: #6b5b85;
+            --border: #e8dff5;
+            --gold: #f5d742;
+            --shadow: 0 4px 20px rgba(124, 92, 191, 0.12);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header / Hero */
+        .hero {
+            background: linear-gradient(135deg, #7c5cbf 0%, #b48ad4 40%, #f0a1c2 100%);
+            color: #fff;
+            padding: 48px 24px 56px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: var(--bg);
+            border-radius: 40px 40px 0 0;
+        }
+
+        .hero-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 small {
+            font-size: 18px;
+            font-weight: 400;
+            opacity: 0.9;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            opacity: 0.85;
+            margin-top: 12px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Quick Stats Bar */
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-top: -20px;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .stat-card .num {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-card .label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 40px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title .emoji {
+            font-size: 28px;
+        }
+
+        /* Category Grid */
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .cat-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: default;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(124, 92, 191, 0.18);
+        }
+
+        .cat-card .cat-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .cat-card .cat-icon {
+            font-size: 32px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+            border-radius: 14px;
+        }
+
+        .cat-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .cat-card .tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-top: 8px;
+        }
+
+        .tag-newb { background: #e0f7e9; color: #2d7a4f; }
+        .tag-inter { background: #fff3e0; color: #b86c1f; }
+        .tag-adv { background: #fce4ec; color: #b83a5c; }
+        .tag-event { background: #e8e0f7; color: #5c3d99; }
+
+        .cat-card ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .cat-card ul li {
+            font-size: 14px;
+            color: var(--text-secondary);
+            padding: 4px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .cat-card ul li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--primary-light);
+            font-size: 10px;
+        }
+
+        /* Detail Cards (expandable) */
+        .detail-section {
+            margin-bottom: 32px;
+        }
+
+        .detail-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .detail-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-card p, .detail-card li {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .detail-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .detail-card ul li {
+            padding: 3px 0 3px 20px;
+            position: relative;
+        }
+
+        .detail-card ul li::before {
+            content: '•';
+            position: absolute;
+            left: 4px;
+            color: var(--primary-light);
+            font-weight: 700;
+        }
+
+        .tip-box {
+            background: #fffbe6;
+            border-left: 4px solid var(--gold);
+            border-radius: 0 12px 12px 0;
+            padding: 12px 16px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .tip-box strong {
+            color: #8a6d00;
+        }
+
+        /* Fish Table */
+        .fish-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .fish-table th {
+            text-align: left;
+            background: var(--bg);
+            padding: 8px 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .fish-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .fish-table tr:hover td {
+            background: var(--bg);
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 12px;
+            background: var(--bg);
+            color: var(--primary);
+        }
+
+        .badge-sun { background: #fff3e0; color: #e67e22; }
+        .badge-rain { background: #e0f0ff; color: #2980b9; }
+        .badge-night { background: #e8e0f7; color: #5c3d99; }
+        .badge-any { background: #e0f7e9; color: #27ae60; }
+
+        /* Event Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 28px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 4px;
+            bottom: 4px;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            border: 2px solid var(--card-bg);
+            box-shadow: 0 0 0 2px var(--primary-light);
+        }
+
+        .timeline-item .time-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .timeline-item p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 32px 20px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 26px; }
+            .hero h1 small { font-size: 15px; }
+            .cat-grid { grid-template-columns: 1fr; }
+            .quick-stats { grid-template-columns: repeat(2, 1fr); }
+            .section-title { font-size: 20px; }
+            .fish-table { font-size: 12px; }
+            .fish-table th, .fish-table td { padding: 6px 8px; }
+        }
+
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            background: var(--card-bg);
+            padding: 6px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 80px;
+            padding: 10px 16px;
+            border: none;
+            background: transparent;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .tab-btn:hover {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* Animation */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cat-card, .detail-card, .stat-card {
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .cat-card:nth-child(1) { animation-delay: 0.05s; }
+        .cat-card:nth-child(2) { animation-delay: 0.10s; }
+        .cat-card:nth-child(3) { animation-delay: 0.15s; }
+        .cat-card:nth-child(4) { animation-delay: 0.20s; }
+        .cat-card:nth-child(5) { animation-delay: 0.25s; }
+        .cat-card:nth-child(6) { animation-delay: 0.30s; }
+    </style>
+</head>
+<body>
+
+<!-- ======== HERO ======== -->
+<header class="hero">
+    <span class="hero-icon">🏘️</span>
+    <h1>
+        Heartopia 心托邦
+        <small>完全攻略战</small>
+    </h1>
+    <p>从新手到高玩，一站式攻略大全 — 钓鱼 · 观鸟 · 捕虫 · 烹饪 · 赚钱 · 活动</p>
+</header>
+
+<div class="container">
+
+    <!-- Quick Stats -->
+    <div class="quick-stats">
+        <div class="stat-card">
+            <div class="num">14</div>
+            <div class="label">钓鱼等级上限</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">100</div>
+            <div class="label">体力上限</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">6</div>
+            <div class="label">可解锁爱好</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">7</div>
+            <div class="label">开发者等级解锁活动</div>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="tab-newbie">🌱 新手入门</button>
+        <button class="tab-btn" data-tab="tab-fish">🎣 钓鱼</button>
+        <button class="tab-btn" data-tab="tab-bird">🐦 观鸟</button>
+        <button class="tab-btn" data-tab="tab-energy">⚡ 体力管理</button>
+        <button class="tab-btn" data-tab="tab-money">💰 赚钱</button>
+        <button class="tab-btn" data-tab="tab-event">🎪 活动</button>
+    </div>
+
+    <!-- ======== TAB 1: 新手入门 ======== -->
+    <div class="tab-panel active" id="tab-newbie">
+        <div class="section-title">
+            <span class="emoji">🌱</span> 新手入门必看
+        </div>
+
+        <div class="cat-grid">
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🎯</div>
+                    <h3>开局优先级</h3>
+                </div>
+                <span class="tag tag-newb">新手</span>
+                <ul>
+                    <li>优先推主线任务解锁核心功能</li>
+                    <li>尽早获得烤箱、工作台、床、浴缸</li>
+                    <li>每日/每周任务稳定获取贡献徽章</li>
+                    <li>贡献徽章用于解锁服装、家具、爱好</li>
+                </ul>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🏠</div>
+                    <h3>房屋 & 建造</h3>
+                </div>
+                <span class="tag tag-newb">新手</span>
+                <ul>
+                    <li>每次登录房子位置可能变化，内饰不变</li>
+                    <li>建造平板可自由移动/旋转/摆放家具</li>
+                    <li>家评分数 1500+ 可参加海狸建造挑战</li>
+                    <li>修理套件用于维护工具</li>
+                </ul>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🗺️</div>
+                    <h3>地图 & 移动</h3>
+                </div>
+                <span class="tag tag-newb">新手</span>
+                <ul>
+                    <li>穿越城镇中心可以抄近路</li>
+                    <li>花 200 金币可坐巴士快速移动</li>
+                    <li>地图上随机出现各种泡泡——一定要戳！</li>
+                    <li>泡泡可能掉落能量、材料、服装等</li>
+                </ul>
+                <div class="tip-box">
+                    <strong>💡 小提示：</strong> 泡泡是前期性价比最高的资源来源，看到就戳！
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <span class="emoji">🔓</span> 爱好解锁路径
+        </div>
+
+        <div class="cat-grid">
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🎣</div>
+                    <h3>钓鱼</h3>
+                </div>
+                <span class="tag tag-newb">开发者公会任务解锁</span>
+                <ul>
+                    <li>最早的爱好之一，主线任务解锁</li>
+                    <li>提供稳定的金币收入</li>
+                    <li>等级上限 14（10 级后需 D.G. 会员 50 级）</li>
+                </ul>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🐦</div>
+                    <h3>观鸟</h3>
+                </div>
+                <span class="tag tag-inter">开发者 Lv6</span>
+                <ul>
+                    <li>需要爱好扩展票在 Bailey J 处学习</li>
+                    <li>与捕虫二选一（开发者 Lv6）</li>
+                    <li>拍摄照片获得 Info Card 提升等级</li>
+                </ul>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🐛</div>
+                    <h3>捕虫</h3>
+                </div>
+                <span class="tag tag-inter">开发者 Lv6</span>
+                <ul>
+                    <li>与观鸟二选一解锁</li>
+                    <li>Lv8 后可在 Onsen Mountain 和 Crater Lake 抓虫</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======== TAB 2: 钓鱼 ======== -->
+    <div class="tab-panel" id="tab-fish">
+        <div class="section-title">
+            <span class="emoji">🎣</span> 钓鱼攻略
+        </div>
+
+        <div class="cat-grid">
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🎣</div>
+                    <h3>基本操作</h3>
+                </div>
+                <span class="tag tag-newb">新手</span>
+                <ul>
+                    <li>看到水面鱼影 → 抛线</li>
+                    <li>鱼上钩后长按收线（PC 按 F）</li>
+                    <li>线变红色时松手，变白再继续收</li>
+                    <li>使用诱饵（3 个苹果制作）快速吸引鱼群</li>
+                </ul>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🧜</div>
+                    <h3>实用道具</h3>
+                </div>
+                <span class="tag tag-inter">进阶</span>
+                <ul>
+                    <li><strong>诱饵</strong> — 3 个苹果制作，吸引鱼群</li>
+                    <li><strong>美人鱼吸引器</strong> — Lv4 可购买</li>
+                    <li><strong>美人鱼香水</strong> — Lv6 可购买，跳过收线小游戏</li>
+                </ul>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🌊</div>
+                    <h3>海钓活动</h3>
+                </div>
+                <span class="tag tag-event">开发者 Lv7</span>
+                <ul>
+                    <li>在渔村找 Bill，乘船到深海钓鱼</li>
+                    <li>快速提升钓鱼等级的好方法</li>
+                    <li>可获得稀有鱼类</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <h4>🎯 鱼类图鉴（部分稀有鱼）</h4>
+            <div style="overflow-x:auto;">
+                <table class="fish-table">
+                    <thead>
+                        <tr>
+                            <th>鱼种</th>
+                            <th>位置</th>
+                            <th>天气</th>
+                            <th>时间</th>
+                            <th>备注</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Rainbow Fish</strong></td>
+                            <td>河流区域</td>
+                            <td><span class="badge badge-rain">雨天</span></td>
+                            <td>全天</td>
+                            <td>高价值鱼种</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Swordfish</strong></td>
+                            <td>深海/海钓</td>
+                            <td><span class="badge badge-any">任意</span></td>
+                            <td>白天</td>
+                            <td>海钓活动限定</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Angelfish</strong></td>
+                            <td>湖泊</td>
+                            <td><span class="badge badge-sun">晴天</span></td>
+                            <td>上午</td>
+                            <td>较稀有</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pufferfish</strong></td>
+                            <td>海洋</td>
+                            <td><span class="badge badge-sun">晴天</span></td>
+                            <td>下午</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Goldfish</strong></td>
+                            <td>池塘</td>
+                            <td><span class="badge badge-any">任意</span></td>
+                            <td><span class="badge badge-night">夜晚</span></td>
+                            <td>夜间限定</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="tip-box">
+                <strong>💡 钓鱼致富：</strong> 使用诱饵在雨天钓 Rainbow Fish，配合美人鱼香水（Lv6）实现自动化钓鱼，每小时收益最高。
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <h4>📊 钓鱼等级奖励</h4>
+            <ul>
+                <li><strong>Lv4</strong> — 解锁美人鱼吸引器购买权限</li>
+                <li><strong>Lv6</strong> — 解锁美人鱼香水购买权限（跳过收线小游戏）</li>
+                <li><strong>Lv10</strong> — 需要 D.G. 会员等级 50 才能继续提升</li>
+                <li><strong>Lv14</strong> — 当前版本上限</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ======== TAB 3: 观鸟 ======== -->
+    <div class="tab-panel" id="tab-bird">
+        <div class="section-title">
+            <span class="emoji">🐦</span> 观鸟攻略
+        </div>
+
+        <div class="cat-grid">
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🔭</div>
+                    <h3>解锁方式</h3>
+                </div>
+                <span class="tag tag-inter">开发者 Lv6</span>
+                <ul>
+                    <li>需要爱好扩展票</li>
+                    <li>在 Bailey J 处学习观鸟</li>
+                    <li>与捕虫爱好二选一</li>
+                </ul>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">📸</div>
+                    <h3>操作方法</h3>
+                </div>
+                <span class="tag tag-inter">进阶</span>
+                <ul>
+                    <li>装备鸟类扫描仪</li>
+                    <li>用左滑块缩放镜头</li>
+                    <li>不要靠太近以免鸟飞走</li>
+                    <li>拍到照片获得 Info Card 和星级评价</li>
+                </ul>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">♻️</div>
+                    <h3>回收奖励</h3>
+                </div>
+                <span class="tag tag-inter">Lv2 解锁</span>
+                <ul>
+                    <li>找 Bailey J 回收 Info Card</li>
+                    <li>每天最多提交 5 张</li>
+                    <li>获得修理套件和优质木材等奖励</li>
+                    <li>多拍同一种鸟可以快速升级</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <h4>🐦 观鸟小贴士</h4>
+            <div class="tip-box">
+                <strong>💡 快速升级：</strong> 对同一只鸟拍摄多张照片仍然可以获得 Info Card，这是前期快速提升观鸟等级的最佳策略。
+            </div>
+        </div>
+    </div>
+
+    <!-- ======== TAB 4: 体力管理 ======== -->
+    <div class="tab-panel" id="tab-energy">
+        <div class="section-title">
+            <span class="emoji">⚡</span> 体力管理
+        </div>
+
+        <div class="cat-grid">
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🛏️</div>
+                    <h3>睡觉</h3>
+                </div>
+                <span class="tag tag-newb">最推荐</span>
+                <ul>
+                    <li>每 5 秒恢复 1 点体力</li>
+                    <li>下线时如果在床上，离线期间完全恢复</li>
+                    <li>最快最稳定的恢复方式</li>
+                </ul>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🍳</div>
+                    <h3>烹饪食物</h3>
+                </div>
+                <span class="tag tag-newb">推荐</span>
+                <ul>
+                    <li>烹饪食物 > 生食，回复量更高</li>
+                    <li>水果果酱（葡萄/蓝莓）性价比极高</li>
+                    <li>随身携带食物外出探索</li>
+                </ul>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🛁</div>
+                    <h3>泡澡</h3>
+                </div>
+                <span class="tag tag-inter">可选</span>
+                <ul>
+                    <li>家中浴缸或 Onsen Mountain 温泉池</li>
+                    <li>每 10 秒恢复 1 点体力</li>
+                    <li>比睡觉慢，但可以同时做其他事</li>
+                </ul>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🎁</div>
+                    <h3>其他方式</h3>
+                </div>
+                <span class="tag tag-inter">辅助</span>
+                <ul>
+                    <li>戳泡泡（带绿色箭头的）可获得体力</li>
+                    <li>与好友 High-five — 每天一次体力恢复 buff</li>
+                    <li>体力上限 100（可临时突破）</li>
+                </ul>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">⚠️</div>
+                    <h3>体力危险线</h3>
+                </div>
+                <span class="tag tag-newb">注意</span>
+                <ul>
+                    <li>&lt; 20 体力：无法奔跑</li>
+                    <li>0 体力：进入 Exhausted 状态</li>
+                    <li>Exhausted 状态下不能进行消耗体力的活动</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======== TAB 5: 赚钱 ======== -->
+    <div class="tab-panel" id="tab-money">
+        <div class="section-title">
+            <span class="emoji">💰</span> 快速赚钱攻略
+        </div>
+
+        <div class="cat-grid">
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🍓</div>
+                    <h3>果酱加工</h3>
+                </div>
+                <span class="tag tag-newb">新手首选</span>
+                <ul>
+                    <li>野葡萄/蓝莓 → 水果果酱</li>
+                    <li>利润率高，材料易获取</li>
+                    <li>前期最推荐的赚钱方式</li>
+                </ul>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🐟</div>
+                    <h3>钓鱼出售</h3>
+                </div>
+                <span class="tag tag-inter">中期</span>
+                <ul>
+                    <li>稀有鱼类价格高</li>
+                    <li>配合诱饵和香水效率最大化</li>
+                    <li>雨天 Rainbow Fish 最值钱</li>
+                </ul>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🍳</div>
+                    <h3>烹饪菜肴</h3>
+                </div>
+                <span class="tag tag-inter">中期</span>
+                <ul>
+                    <li>加工后的菜肴比原材料值钱</li>
+                    <li>投资烤箱后收益可观</li>
+                    <li>同时解决体力和收入问题</li>
+                </ul>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🌱</div>
+                    <h3>园艺注意</h3>
+                </div>
+                <span class="tag tag-adv">进阶</span>
+                <ul>
+                    <li>低级生作物卖不了多少钱</li>
+                    <li>使用肥料提高作物品质和价值</li>
+                    <li>高品质作物配合烹饪利润更高</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <h4>📊 赚钱效率排名</h4>
+            <ol style="padding-left: 20px; color: var(--text-secondary);">
+                <li><strong>🍓 果酱加工</strong> — 新手期最低门槛，材料满地都是</li>
+                <li><strong>🎣 钓鱼（雨天 + 诱饵）</strong> — 中期稳定收入</li>
+                <li><strong>🍳 高级料理</strong> — 绑定烹饪等级，后期收益最高</li>
+                <li><strong>🌱 高品质园艺</strong> — 长线投资，配合烹饪最佳</li>
+            </ol>
+            <div class="tip-box">
+                <strong>💡 批量出售：</strong> 长按物品可以批量卖给 Albert Jr.，节省大量时间。
+            </div>
+        </div>
+    </div>
+
+    <!-- ======== TAB 6: 活动 ======== -->
+    <div class="tab-panel" id="tab-event">
+        <div class="section-title">
+            <span class="emoji">🎪</span> 活动与迷你游戏
+        </div>
+        <p style="color: var(--text-secondary); margin-bottom: 16px;">开发者等级达到 Lv7 后解锁活动功能</p>
+
+        <div class="cat-grid">
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🚢</div>
+                    <h3>海钓活动</h3>
+                </div>
+                <span class="tag tag-event">Lv7</span>
+                <ul>
+                    <li>渔村找 Bill 乘船出海</li>
+                    <li>深海钓鱼，可钓到稀有鱼种</li>
+                    <li>快速提升钓鱼等级</li>
+                </ul>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🫧</div>
+                    <h3>泡泡机挑战</h3>
+                </div>
+                <span class="tag tag-event">Lv7</span>
+                <ul>
+                    <li>紫色海滩跳跳床内戳泡泡</li>
+                    <li>考验反应速度</li>
+                    <li>奖励丰富</li>
+                </ul>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🦆</div>
+                    <h3>黄鸭跳跃 Puzzle</h3>
+                </div>
+                <span class="tag tag-event">Lv7</span>
+                <ul>
+                    <li>攀爬巨大橡皮鸭的障碍赛道</li>
+                    <li>平台跳跃挑战</li>
+                    <li>通关有特殊奖励</li>
+                </ul>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🐛</div>
+                    <h3>诱捕昆虫</h3>
+                </div>
+                <span class="tag tag-event">Lv8 + 捕虫爱好</span>
+                <ul>
+                    <li>Onsen Mountain 和 Crater Lake</li>
+                    <li>需要已解锁捕虫爱好</li>
+                </ul>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🏗️</div>
+                    <h3>百巢活动</h3>
+                </div>
+                <span class="tag tag-event">Lv8 + 观鸟爱好</span>
+                <ul>
+                    <li>东部渔村拍摄稀有鸟类</li>
+                    <li>需要已解锁观鸟爱好</li>
+                </ul>
+            </div>
+
+            <div class="cat-card">
+                <div class="cat-header">
+                    <div class="cat-icon">🦫</div>
+                    <h3>海狸建造挑战</h3>
+                </div>
+                <span class="tag tag-event">限时活动</span>
+                <ul>
+                    <li>要求：Lv12 + 家评 1500+</li>
+                    <li>4 人组队合作建造岛屿</li>
+                    <li>使用 Fresh Sprouts 货币提交作品</li>
+                    <li>投票评选获胜队伍</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <h4>📅 活动解锁时间线</h4>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="time-label">开发者 Lv7</div>
+                    <p>海钓活动 · 泡泡机挑战 · 黄鸭跳跃 Puzzle</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="time-label">开发者 Lv8</div>
+                    <p>诱捕昆虫（需捕虫爱好）· 百巢活动（需观鸟爱好）</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="time-label">开发者 Lv12</div>
+                    <p>海狸建造挑战（需家评 1500+，限时）</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="time-label">开发者 Lv14</div>
+                    <p>画廊解锁（2000 金币购买画板）</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer class="footer">
+    <p>Heartopia 心托邦 攻略战 &mdash; 数据来源 Eurogamer / GameRant / VG247 / BlueStacks</p>
+    <p style="margin-top: 4px; opacity: 0.7;">MVP 版本 &middot; 持续更新中</p>
+</footer>
+
+<script>
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(btn.dataset.tab).classList.add('active');
+        });
+    });
+</script>
+
+</body>
+</html>
